@@ -27,9 +27,12 @@ function chunks(rows,hide,limit=1000000){
 }
 async function attach(name,text,expectedUrl){
  if(location.origin!=='https://chatgpt.com'||location.href!==expectedUrl)return false;
- const editor=document.querySelector('#prompt-textarea');
+ const visible=n=>n.getClientRects().length&&!n.closest('[aria-hidden=true]');
+ const candidates=[...document.querySelectorAll('main [contenteditable=true], main textarea, [contenteditable=true][role=textbox], textarea[placeholder]')].filter(visible);
+ const editor=[...document.querySelectorAll('#prompt-textarea, [contenteditable=true].ProseMirror')].find(visible)
+   ||(candidates.length===1?candidates[0]:null);
  if(!editor?.getClientRects().length)return false;
- const area=editor.closest('form')||editor.parentElement;
+ const area=editor.closest('form')||editor.closest('main')||editor.parentElement;
  if(area.innerText.includes(name))return false;
  const dt=new DataTransfer();
  dt.items.add(new File([text],name,{type:'text/markdown'}));

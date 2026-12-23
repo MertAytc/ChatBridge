@@ -45,6 +45,8 @@ function make(i,title=demo[i]){
  assert(!await mock.evaluate(()=>attach('part.md','demo',location.href+'c/other')));
  assert(await mock.evaluate(()=>attach('part.md','demo',location.href)));
  assert(!await mock.evaluate(()=>attach('part.md','demo',location.href)));
+ await mock.evaluate(()=>{document.querySelector('textarea').remove();document.querySelector('form').insertAdjacentHTML('afterbegin','<div role="textbox" contenteditable="true">Test</div>')});
+ assert(await mock.evaluate(()=>attach('fallback.md','demo',location.href)));
  await p.goto(require('node:url').pathToFileURL(path.resolve('docs/index.html')).href);
  await p.click('button');assert.equal(await p.locator('html').getAttribute('lang'),'en');
  await p.click('nav a');await p.waitForSelector('h1');
