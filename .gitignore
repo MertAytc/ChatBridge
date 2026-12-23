@@ -1,0 +1,8 @@
+node_modules/
+graphify-out/
+*.zip
+*.sqlite
+*.log
+conversations*.json
+.env*
+

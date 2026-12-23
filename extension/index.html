@@ -1,0 +1,31 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatBridge</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><img src="icon48.png" width="36" height="36" alt=""> ChatBridge</div><span id="local" class="pill"></span><button id="lang"></button><button id="theme" aria-label="Tema / Theme">◐</button></header>
+<main>
+<section id="start">
+<small id="eyebrow"></small><h1 id="title"></h1><p id="intro"></p>
+<div id="drop"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M7 19v-6h18l6 7h25v30H7V19h23M32 47V29m-7 7 7-7 7 7"/></svg>
+<h2 id="drag"></h2><input type="file" id="file" accept=".zip,.json" hidden multiple><button class="primary" id="open"></button><p id="hint"></p></div>
+<div role="status" id="status"></div><progress id="loading" hidden></progress>
+</section>
+<section id="library" hidden>
+<div class="row"><h1 id="libraryTitle"></h1><button id="reset"></button></div>
+<div class="grid"><article>
+<div class="pad"><div class="row"><input type="search" id="search"><select id="topic"></select></div>
+<div class="row"><label><input id="all" type="checkbox"><span id="selectAll"></span></label><span id="summary"></span></div></div>
+<div id="list"></div>
+<div class="row pad"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div>
+</article>
+<article class="pad"><small id="preview"></small><h2 id="name"></h2><pre id="body"></pre>
+<label><input type="checkbox" id="redact" checked><b id="mask"></b></label><p id="warning"></p>
+<button class="primary wide" id="prepare"></button></article></div>
+<p id="note"></p>
+</section>
+<section id="transfer" hidden><div class="row"><h1 id="files"></h1><button id="back"></button></div>
+<article class="pad"><div class="row"><b id="current"></b><span id="total"></span></div><progress id="bar"></progress>
+<pre id="sample"></pre>
+<div class="row"><button id="before">←</button><button id="download"></button><button class="primary" id="send"></button><button id="after">→</button></div>
+<p id="target"></p><div id="result" role="status"></div>
+<label><input type="checkbox" id="remember"><span id="save"></span></label>
+</article></section>
+<footer><span id="scope"></span><button id="forget"></button></footer>
+</main><script src="core.js"></script><script src="app.js"></script></html>

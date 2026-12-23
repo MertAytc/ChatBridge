@@ -1,0 +1,15 @@
+{
+  "name": "chatbridge-preview",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node test/check.cjs",
+    "icons": "node test/icons.cjs",
+    "vendor": "node test/vendor.cjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.2",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}
